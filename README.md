@@ -1,17 +1,93 @@
 # outlet-origins
 
-An open, tab-separated (TSV) dataset mapping ~1,500 news outlets to their country of origin, paired with a separate table of bilateral country tension scores by topic.
+[![crates.io](https://img.shields.io/crates/v/outlet-origins.svg)](https://crates.io/crates/outlet-origins)
+[![docs.rs](https://img.shields.io/docsrs/outlet-origins)](https://docs.rs/outlet-origins)
+[![CI](https://github.com/alexandre-k/outlet-origins/actions/workflows/validate.yml/badge.svg)](https://github.com/alexandre-k/outlet-origins/actions/workflows/validate.yml)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue.svg)](LICENSE-DATA)
 
-Extracted from [agent-news](https://github.com/alexandre-k/agent-news) (formerly altera-news) so that journalists, researchers, and other software projects can use and audit the data independently of any specific codebase.
+**Your AI cited five sources. How many countries is that?**
 
-## Files
+An open list of 1,535 news outlets, in 65 languages, with the country each one is from. It covers 171 countries, and it is a plain text file: no account, no key, no API.
 
-| File | Rows | Description |
+```sh
+curl -s https://raw.githubusercontent.com/alexandre-k/outlet-origins/master/data/outlets.tsv |
+  awk -F'\t' '$3 == "KE" { print $1 "\t" $2 "\t" $5 }'
+```
+
+```text
+businessdailyafrica.com   Business Daily Africa   en
+capitalfm.co.ke           Capital FM News         en
+citizen.digital           Citizen Digital         en
+kenyans.co.ke             Kenyans.co.ke           en
+nation.africa             Daily Nation            en
+standardmedia.co.ke       The Standard (Kenya)    en
+taifaleo.nation.co.ke     Taifa Leo               sw
+the-star.co.ke            The Star (Kenya)        en
+theeastafrican.co.ke      The EastAfrican         en
+```
+
+## What people can build with it
+
+- **Check an answer's sources.** Five links from one country are one point of view, however many logos there are.
+- **Balance a feed or a search.** Ask for a story from Kenya, Japan and Brazil, not only from the outlets that rank first.
+- **Hear the other side.** Pick outlets from a country that disagrees, with the optional tension scores.
+- **Study coverage.** Group any set of article links by country and language.
+
+## In Rust
+
+A crate with both files built in and no dependencies: `cargo add outlet-origins`.
+
+```rust
+use outlet_origins::country_of;
+use std::collections::BTreeSet;
+
+let cited = ["apnews.com", "www.nytimes.com", "edition.cnn.com", "www.washingtonpost.com", "www.theguardian.com"];
+let countries: BTreeSet<_> = cited.iter().filter_map(|site| country_of(site)).collect();
+assert_eq!(countries, BTreeSet::from(["GB", "US"])); // Five sources, two countries.
+
+// It also knows a parent domain and a country's own ending.
+assert_eq!(country_of("m.sohu.com"), Some("CN"));
+assert_eq!(country_of("example.co.jp"), Some("JP"));
+// Unknown stays unknown: no country is better than a wrong one.
+assert_eq!(country_of("someblog.com"), None);
+```
+
+And the other side of a story:
+
+```console
+$ cargo run --example compare -- www.lemonde.fr
+www.lemonde.fr is from FR
+Most tense with RU on geopolitics (3/3: Africa, Ukraine)
+- Activatica (activatica.org)
+- RT en Español (actualidad.rt.com)
+- Agentstvo (agents.media)
+```
+
+`Origins::parse` and `parse_tensions` read your own edited copies in the same format.
+
+## In anything else
+
+```python
+import csv, urllib.request
+
+url = "https://raw.githubusercontent.com/alexandre-k/outlet-origins/master/data/outlets.tsv"
+lines = urllib.request.urlopen(url).read().decode().splitlines()
+country = {row["domain"]: row["country"] for row in csv.DictReader(lines, delimiter="\t")}
+print(country["dawn.com"])  # PK
+```
+
+With pandas: `pandas.read_csv(url, sep="\t", keep_default_na=False)`. Keep that last argument, or Namibia's code `NA` is read as "no value". A few domains have several rows, one for each language service, such as `bbc.com`.
+
+## Two files, kept apart on purpose
+
+| File | Rows | What it is |
 | :--- | :--- | :--- |
-| `data/outlets.tsv` | ~1,500 | Maps news outlet domains/names to their primary country of origin (ISO 3166-1 alpha-2). |
-| `data/country_tensions.tsv` | ~130 | Subjective bilateral tension scores between country pairs on specific topics. Kept separate from `outlets.tsv` so consumers can use factual origin data without adopting judgment-based scores. |
+| [`data/outlets.tsv`](data/outlets.tsv) | 1,535 | Where an outlet is from, by [written rules](METHODOLOGY.md). |
+| [`data/country_tensions.tsv`](data/country_tensions.tsv) | 127 | How tense a pair of countries is on geopolitics, economy, society and culture, from 0 to 3. **This is a judgment**, with a date and a reason on each row. |
 
-### Columns
+You can use the first without agreeing with the second.
+
+## The columns
 
 `outlets.tsv`, sorted by domain:
 
@@ -34,46 +110,20 @@ Extracted from [agent-news](https://github.com/alexandre-k/agent-news) (formerly
 | `reviewed` | When the row was last looked at, `YYYY-MM-DD`. |
 | `why` | The reason in a few words. |
 
-## Usage
+## Think a label is wrong?
 
-Because the files are plain TSV (UTF-8, Unix LF line endings, header row included), they can be loaded directly with standard tools:
+Good, that is how the list gets better. A country says where a newsroom is from, not whether it is right, free or honest, and some cases are hard: who counts as the home of an exile newspaper, or of BBC Hindi?
 
-- **Rust:** `include_str!("../data/outlets.tsv")` or the `csv` crate configured with `.delimiter(b'\t')`.
-- **Python:** `pandas.read_csv("data/outlets.tsv", sep="\t")` or `csv.DictReader(..., delimiter="\t")`.
-- **CLI:** `column -t -s $'\t' data/outlets.tsv | less`
+- [METHODOLOGY.md](METHODOLOGY.md) has the rules.
+- [LABELS-TO-REVIEW.md](LABELS-TO-REVIEW.md) lists the labels already known to need a decision. 113 outlets have no country yet, mostly those that cover the whole world or a region.
+- Open an issue with the **Outlet Label Dispute** template, or send a pull request. An outlet is one line of text, and [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
-### Rust crate
+Missing your country's newspapers? Those lines are the most welcome.
 
-The repository is also a crate with no dependencies. It has both files built in, and looks a site up by its host name:
+## Who uses it
 
-```rust
-use outlet_origins::{country_of, outlets, tension};
-
-// By the outlet list, a parent domain, or the site's ending.
-assert_eq!(country_of("www.lemonde.fr"), Some("FR"));
-assert_eq!(country_of("m.sohu.com"), Some("CN"));
-assert_eq!(country_of("example.co.jp"), Some("JP"));
-// Unknown stays unknown: no country is better than a wrong one.
-assert_eq!(country_of("someblog.com"), None);
-
-let japanese = outlets().iter().filter(|o| o.country.as_deref() == Some("JP")).count();
-assert!(japanese > 20);
-
-// Optional, and a judgment: how tense two countries are.
-assert_eq!(tension("US", "CN").map(|t| t.geopolitics), Some(3));
-```
-
-`Origins::parse` and `parse_tensions` read your own edited copies in the same format. Try it on any site with `cargo run --example compare -- www.lemonde.fr`.
-
-## Methodology
-
-Country-of-origin labels and bilateral tension scores are documented in [METHODOLOGY.md](METHODOLOGY.md). Because ownership and editorial alignment can be complex (e.g., international conglomerates, state-funded foreign broadcasters, exile media), please read the labeling criteria before opening a dispute. Labels that are known to need a decision are listed in [LABELS-TO-REVIEW.md](LABELS-TO-REVIEW.md).
-
-## Contributing & Disputes
-
-Found an error, acquisition, or contested label? Open an issue using the **Outlet Label Dispute** template or submit a pull request—see [CONTRIBUTING.md](CONTRIBUTING.md).
+[Agent News](https://github.com/alexandre-k/agent-news) uses it to check each story against media from countries that disagree.
 
 ## License
 
-- **Data (`data/*.tsv`):** Licensed under [CC-BY-4.0](LICENSE-DATA).
-- **Code & configuration:** Licensed under [Apache-2.0](LICENSE-CODE).
+The data (`data/*.tsv`) is under [CC BY 4.0](LICENSE-DATA): use it for anything, and credit it. The code is under [Apache-2.0](LICENSE-CODE).

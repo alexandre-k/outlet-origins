@@ -1,6 +1,6 @@
 [package]
 name = "outlet-origins"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"
 description = "Which country about 1,500 news outlets are from, and how tense pairs of countries are by topic, as two TSV files with a small lookup API"

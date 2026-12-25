@@ -1,0 +1,128 @@
+country_a	country_b	geopolitics	economy	society	culture	reviewed	why
+AE	IR	2	1	1	2	2026-12-15	islands
+AE	QA	1	1	0	1	2026-12-15	past blockade
+AE	SA	1	2	0	0	2026-12-15	Yemen, oil quotas
+AE	SD	2	1	1	1	2026-12-15	RSF support
+AF	IR	1	1	1	1	2026-12-15	water, refugees
+AF	PK	3	1	2	1	2026-12-15	TTP, border
+AF	US	2	1	2	2	2026-12-15	Taliban
+AM	AZ	3	1	2	3	2026-12-15	Karabakh
+AM	TR	2	1	1	3	2026-12-15	genocide recognition, border
+AR	BR	1	2	0	1	2026-12-15	Mercosur, politics
+AR	GB	2	0	0	1	2026-12-15	Falklands
+AU	CN	2	2	1	1	2026-12-15	trade, security pacts
+AU	ID	1	1	1	1	2026-12-15	third view
+AZ	IR	2	1	1	2	2026-12-15	ethnic Azeris
+AZ	RU	2	1	1	1	2026-12-15	airliner, diaspora
+BD	IN	2	1	2	2	2026-12-15	border, minorities
+BF	FR	2	1	1	2	2026-12-15	Sahel withdrawal
+BH	IR	2	0	2	2	2026-12-15	sectarian
+BI	RW	2	1	1	1	2026-12-15	border
+BO	CL	1	1	0	1	2026-12-15	sea access
+BR	US	1	2	1	0	2026-12-15	tariffs, courts
+BY	LT	3	1	1	1	2026-12-15	border, balloons
+BY	PL	3	1	1	1	2026-12-15	border, migrants
+BY	UA	3	1	1	1	2026-12-15	war staging
+CA	CN	2	2	1	1	2026-12-15	detentions, tariffs
+CA	IN	2	1	2	1	2026-12-15	Sikh activists
+CA	US	1	2	0	0	2026-12-15	tariffs, trade
+CD	RW	3	2	2	2	2026-12-15	M23, minerals
+CN	DE	1	2	1	0	2026-12-15	autos, trade
+CN	EU	1	3	1	1	2026-12-15	EVs, overcapacity, trade defence
+CN	GB	2	1	2	1	2026-12-15	Hong Kong, security
+CN	IN	2	2	1	1	2026-12-15	border, trade
+CN	JP	3	2	2	3	2026-12-15	East China Sea, history, Taiwan
+CN	KR	2	2	1	2	2026-12-15	THAAD, trade, culture
+CN	LT	2	1	0	1	2026-12-15	Taiwan office
+CN	PH	3	1	1	1	2026-12-15	South China Sea
+CN	TW	3	2	2	2	2026-12-15	sovereignty
+CN	US	3	3	2	2	2026-12-15	strategic rivalry, tariffs, tech export controls, Taiwan
+CN	VN	2	1	1	1	2026-12-15	South China Sea
+CO	US	1	1	2	0	2026-12-15	drugs, deportations
+CO	VE	2	1	2	1	2026-12-15	migration, border
+CU	US	2	2	1	2	2026-12-15	embargo
+CY	TR	3	1	1	2	2026-12-15	division
+DE	PL	1	1	1	2	2026-12-15	reparations, history
+DE	RU	2	2	1	1	2026-12-15	energy, sanctions
+DZ	FR	2	1	2	3	2026-12-15	memory, migration
+DZ	MA	3	1	1	2	2026-12-15	Western Sahara
+EC	MX	2	0	0	0	2026-12-15	embassy raid
+EE	RU	3	1	2	2	2026-12-15	security, minorities
+EG	ET	2	1	0	1	2026-12-15	Nile dam
+EG	IL	1	1	1	1	2026-12-15	Rafah, Sinai
+EG	QA	1	0	0	1	2026-12-15	Muslim Brotherhood
+EG	TR	1	1	0	1	2026-12-15	Libya
+ER	ET	3	1	1	1	2026-12-15	Red Sea access
+ES	GB	1	0	0	1	2026-12-15	Gibraltar
+ES	MA	1	1	2	1	2026-12-15	migration, Ceuta
+ET	SO	2	1	1	1	2026-12-15	Somaliland port deal
+EU	GB	1	2	1	0	2026-12-15	post-Brexit
+EU	HU	2	2	2	2	2026-12-15	rule of law
+EU	PL	1	1	1	1	2026-12-15	courts
+EU	RU	3	2	1	1	2026-12-15	sanctions, energy
+EU	US	1	2	1	0	2026-12-15	tariffs, tech regulation
+FI	RU	3	1	1	1	2026-12-15	NATO border
+FR	GB	1	1	1	1	2026-12-15	fisheries, Channel crossings
+FR	ML	2	1	1	2	2026-12-15	Sahel withdrawal
+FR	NE	2	2	1	2	2026-12-15	Sahel withdrawal, uranium
+FR	RU	3	1	1	1	2026-12-15	Africa, Ukraine
+FR	TR	2	1	1	2	2026-12-15	Eastern Mediterranean
+GB	HK	2	1	2	1	2026-12-15	national security law
+GB	IE	1	1	0	1	2026-12-15	Northern Ireland
+GB	IR	2	1	1	2	2026-12-15	detentions, sanctions
+GB	RU	3	1	1	1	2026-12-15	sanctions, espionage
+GE	RU	3	1	1	2	2026-12-15	occupied regions
+GR	MK	1	0	1	2	2026-12-15	name dispute
+GR	TR	2	1	1	2	2026-12-15	Aegean, Cyprus
+GY	VE	3	2	1	1	2026-12-15	Essequibo
+HK	US	2	1	2	1	2026-12-15	sanctions
+HR	RS	2	1	1	2	2026-12-15	history
+HU	UA	2	1	1	2	2026-12-15	EU vetoes, minorities
+IL	IR	3	1	2	3	2026-12-15	war, proxies
+IL	JO	1	0	2	1	2026-12-15	West Bank
+IL	LB	3	0	2	2	2026-12-15	Hezbollah
+IL	PS	3	2	3	3	2026-12-15	occupation, Gaza
+IL	QA	2	0	1	2	2026-12-15	Hamas, Al Jazeera
+IL	SY	3	0	1	2	2026-12-15	Golan, strikes
+IL	TR	2	1	1	2	2026-12-15	Gaza
+IL	YE	3	1	1	2	2026-12-15	Houthis, Red Sea
+IL	ZA	2	0	1	2	2026-12-15	ICJ case
+IN	LK	1	1	1	1	2026-12-15	fisheries, China
+IN	MV	1	1	0	1	2026-12-15	China tilt
+IN	NP	1	1	1	1	2026-12-15	border map
+IN	PK	3	1	2	3	2026-12-15	Kashmir, terrorism
+IN	RU	0	1	0	0	2026-12-15	third view
+IN	US	1	1	1	0	2026-12-15	trade, tariffs, Russia oil
+IQ	IR	1	1	1	1	2026-12-15	militias
+IQ	TR	1	1	0	1	2026-12-15	PKK strikes
+IR	SA	2	2	1	3	2026-12-15	regional rivalry, sectarian
+IR	US	3	2	2	3	2026-12-15	sanctions, nuclear programme, proxies
+JP	KP	3	0	1	2	2026-12-15	missiles, abductions
+JP	KR	1	1	1	3	2026-12-15	history, Dokdo
+JP	RU	2	1	0	1	2026-12-15	Kuril islands, sanctions
+JP	TW	0	1	0	0	2026-12-15	third view on China
+KP	KR	3	0	2	2	2026-12-15	division
+KP	US	3	1	1	2	2026-12-15	nuclear and missile programme
+LT	RU	3	1	1	2	2026-12-15	security, Kaliningrad
+LV	RU	3	1	2	2	2026-12-15	security, minorities
+MD	RU	3	1	1	2	2026-12-15	Transnistria, elections
+MX	PE	1	0	0	0	2026-12-15	diplomatic spat
+MX	US	1	2	2	1	2026-12-15	migration, cartels, tariffs
+NI	US	2	1	1	1	2026-12-15	sanctions
+PK	US	1	0	1	1	2026-12-15	Afghanistan
+PL	RU	3	1	1	2	2026-12-15	security, history
+PL	UA	1	2	1	2	2026-12-15	grain, history
+QA	SA	1	1	0	1	2026-12-15	past blockade
+QA	US	1	0	1	2	2026-12-15	Gulf mediation, Al Jazeera framing
+RS	XK	3	1	2	3	2026-12-15	recognition
+RU	SE	2	1	1	1	2026-12-15	NATO, Baltic
+RU	TR	1	1	0	0	2026-12-15	Black Sea, energy
+RU	UA	3	2	2	3	2026-12-15	war
+RU	US	3	1	1	1	2026-12-15	Ukraine war, sanctions, nuclear arms control
+SA	US	1	1	1	1	2026-12-15	third view
+SA	YE	3	1	1	1	2026-12-15	war, Houthis
+SD	SS	2	2	1	1	2026-12-15	oil, borders
+SY	TR	2	1	2	1	2026-12-15	Kurds, refugees
+TR	US	2	1	1	1	2026-12-15	Syria, NATO frictions
+US	VE	3	2	1	1	2026-12-15	sanctions, oil, migration
+US	ZA	2	1	2	1	2026-12-15	Gaza case, land reform, BRICS

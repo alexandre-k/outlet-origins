@@ -17,3 +17,7 @@ tmp/
 __pycache__/
 *.py[cod]
 .venv/
+
+# Rust
+/target/
+Cargo.lock

@@ -1,8 +1,8 @@
 //! The rules in CONTRIBUTING.md and METHODOLOGY.md, checked on the files themselves.
 
 use outlet_origins::{
-    OUTLETS_TSV, Origins, TENSIONS_TSV, country_from_ending, country_of, is_country_code, outlets,
-    parse_tensions, tension, tensions,
+    OUTLETS_TSV, Origins, TENSIONS_TSV, country_from_ending, country_of, is_country_code, origins,
+    outlets, parse_tensions, tension, tensions,
 };
 use std::collections::HashSet;
 
@@ -160,6 +160,13 @@ fn a_host_finds_its_country() {
         assert_eq!(country_of(host), None, "{host}");
     }
     assert_eq!(country_from_ending("reuters.com"), None);
+    // No country yet: the list says so, and the parent domain's is not borrowed.
+    assert_eq!(country_of("cnnespanol.cnn.com"), None);
+    assert_eq!(
+        origins().scope_of("cnnespanol.cnn.com"),
+        Some("latin america")
+    );
+    assert_eq!(origins().scope_of("reuters.com"), None);
 }
 
 #[test]

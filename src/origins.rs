@@ -41,7 +41,15 @@ pub struct Outlet {
 #[derive(Debug, Clone, Default)]
 pub struct Origins {
     outlets: Vec<Outlet>,
-    by_domain: HashMap<String, Option<String>>,
+    by_domain: HashMap<String, Listed>,
+}
+
+/// What the outlets of one domain say together.
+#[derive(Debug, Clone, Default)]
+struct Listed {
+    country: Option<String>,
+    /// Set when none of them has a country.
+    scope: Option<String>,
 }
 
 impl Origins {
@@ -96,26 +104,36 @@ impl Origins {
         // An outlet at a host's root (infobae.com/) names it over those under a path
         // (infobae.com/mexico/). Otherwise it is the country more than half of the
         // host's outlets give, and none when they disagree.
-        let mut votes: HashMap<&str, (Option<&str>, Vec<&str>)> = HashMap::new();
+        let mut hosts: HashMap<&str, Vec<&Outlet>> = HashMap::new();
         for o in &outlets {
-            let Some(c) = o.country.as_deref() else {
-                continue;
-            };
-            let e = votes.entry(&o.domain).or_default();
-            if e.0.is_none() && o.home.as_deref().is_none_or(at_root) {
-                e.0 = Some(c);
-            }
-            e.1.push(c);
+            hosts.entry(&o.domain).or_default().push(o);
         }
-        let by_domain = votes
+        let by_domain = hosts
             .into_iter()
-            .map(|(domain, (root, all))| {
+            .map(|(domain, all)| {
+                let root = all
+                    .iter()
+                    .filter(|o| o.home.as_deref().is_none_or(at_root))
+                    .find_map(|o| o.country.clone());
+                let given: Vec<&str> = all.iter().filter_map(|o| o.country.as_deref()).collect();
                 let most = || {
-                    all.iter()
-                        .find(|c| all.iter().filter(|x| x == c).count() * 2 > all.len())
-                        .copied()
+                    given
+                        .iter()
+                        .find(|c| given.iter().filter(|x| x == c).count() * 2 > given.len())
+                        .map(|c| c.to_string())
                 };
-                (domain.to_string(), root.or_else(most).map(str::to_string))
+                let scope = if given.is_empty() {
+                    all[0].scope.clone()
+                } else {
+                    None
+                };
+                (
+                    domain.to_string(),
+                    Listed {
+                        country: root.or_else(most),
+                        scope,
+                    },
+                )
             })
             .collect();
         Origins { outlets, by_domain }
@@ -125,21 +143,32 @@ impl Origins {
         &self.outlets
     }
 
-    /// The country the list gives for a host or one of its parent domains
-    /// (`m.sohu.com` finds `sohu.com`). `None` when the list doesn't have the host,
-    /// or has outlets there from different countries with no clear majority.
-    pub fn listed_country(&self, host: &str) -> Option<&str> {
+    /// What the list has for a host, or for the nearest of its parent domains.
+    fn listed(&self, host: &str) -> Option<&Listed> {
         let host = clean(host);
         let mut h = host.as_str();
         loop {
-            if let Some(c) = self.by_domain.get(h) {
-                return c.as_deref();
+            if let Some(l) = self.by_domain.get(h) {
+                return Some(l);
             }
             match h.split_once('.') {
                 Some((_, rest)) if rest.contains('.') => h = rest,
                 _ => return None,
             }
         }
+    }
+
+    /// The country the list gives for a host or one of its parent domains
+    /// (`m.sohu.com` finds `sohu.com`). `None` when the list doesn't have the host,
+    /// has no country for it, or has outlets there from different countries with no
+    /// clear majority.
+    pub fn listed_country(&self, host: &str) -> Option<&str> {
+        self.listed(host)?.country.as_deref()
+    }
+
+    /// The scope of a listed host that has no country, such as `africa`.
+    pub fn scope_of(&self, host: &str) -> Option<&str> {
+        self.listed(host)?.scope.as_deref()
     }
 
     /// The country the list gives for a host, else the one its ending names (`.jp`).
@@ -176,7 +205,8 @@ pub fn country_from_ending(host: &str) -> Option<&'static str> {
     static_code(&ending.to_ascii_uppercase())
 }
 
-fn bundled() -> &'static Origins {
+/// The built-in list with its lookup.
+pub fn origins() -> &'static Origins {
     static O: OnceLock<Origins> = OnceLock::new();
     O.get_or_init(|| {
         Origins::parse(crate::OUTLETS_TSV).expect("the built-in list is checked by the tests")
@@ -185,11 +215,11 @@ fn bundled() -> &'static Origins {
 
 /// The built-in outlets, in the order of the file.
 pub fn outlets() -> &'static [Outlet] {
-    bundled().outlets()
+    origins().outlets()
 }
 
 /// The country of a site from the built-in list, else from its ending (`.jp`).
 /// Takes a host name, not a whole address.
 pub fn country_of(host: &str) -> Option<&'static str> {
-    bundled().country_of(host)
+    origins().country_of(host)
 }

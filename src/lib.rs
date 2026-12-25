@@ -19,7 +19,7 @@ mod origins;
 mod tensions;
 
 pub use codes::is_country_code;
-pub use origins::{Origins, Outlet, country_from_ending, country_of, outlets};
+pub use origins::{Origins, Outlet, country_from_ending, country_of, origins, outlets};
 pub use tensions::{Tension, parse_tensions, tension, tensions, tensions_of};
 
 /// `data/outlets.tsv`, as published.

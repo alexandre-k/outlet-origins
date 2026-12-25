@@ -1,0 +1,19 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local scratch / test outputs
+tmp/
+*.bak
+*.log
+
+# Python (if you run local validation scripts)
+__pycache__/
+*.py[cod]
+.venv/

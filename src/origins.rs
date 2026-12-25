@@ -196,7 +196,7 @@ pub fn country_from_ending(host: &str) -> Option<&'static str> {
     let labels: Vec<&str> = host.split('.').collect();
     let (&ending, before) = labels.split_last()?;
     let under_generic = before.len() >= 2 && SECOND_LEVEL.contains(&before[before.len() - 1]);
-    if before.is_empty() || (GENERIC_ENDINGS.contains(&ending) && !under_generic) {
+    if GENERIC_ENDINGS.contains(&ending) && !under_generic {
         return None;
     }
     if ending == "uk" {

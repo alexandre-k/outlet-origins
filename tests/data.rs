@@ -144,6 +144,7 @@ fn a_host_finds_its_country() {
         ("informat.ro", "RO"),
         ("example.co.uk", "GB"),
         ("example.com.co", "CO"),
+        ("jp", "JP"),
     ] {
         assert_eq!(country_of(host), Some(country), "{host}");
     }
@@ -154,7 +155,6 @@ fn a_host_finds_its_country() {
         "t.co",
         "news.un.org",
         "localhost",
-        "jp",
         "",
     ] {
         assert_eq!(country_of(host), None, "{host}");

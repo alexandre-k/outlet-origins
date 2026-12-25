@@ -1,0 +1,14 @@
+[package]
+name = "outlet-origins"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Which country about 1,500 news outlets are from, and how tense pairs of countries are by topic, as two TSV files with a small lookup API"
+license = "Apache-2.0 AND CC-BY-4.0"
+repository = "https://github.com/alexandre-k/outlet-origins"
+readme = "README.md"
+keywords = ["news", "media", "dataset", "countries", "journalism"]
+categories = ["data-structures", "text-processing"]
+include = ["/src", "/data", "/examples", "/tests", "/README.md", "/METHODOLOGY.md", "/CONTRIBUTING.md", "/LABELS-TO-REVIEW.md", "/LICENSE-CODE", "/LICENSE-DATA"]
+
+[dependencies]

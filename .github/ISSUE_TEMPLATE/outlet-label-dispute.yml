@@ -1,0 +1,32 @@
+name: Outlet Label Dispute
+description: An outlet's country is wrong, out of date or contested
+title: "Label: "
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      description: As in the first column of data/outlets.tsv
+      placeholder: example.com
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country it should have
+      description: ISO 3166-1 alpha-2 code
+      placeholder: FR
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the outlet's "About," ownership, or masthead page
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Which rule applies
+      description: The rule in METHODOLOGY.md, and any recent acquisition or relocation

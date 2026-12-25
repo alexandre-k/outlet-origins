@@ -2,8 +2,11 @@ name: Validate TSVs
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -35,3 +38,16 @@ jobs:
               sys.exit(1)
           print("All TSV files are valid.")
           EOF
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check formatting and lints
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+      - name: Check the data rules and the lookups
+        run: cargo test
+      - name: Check that it can be published
+        run: cargo publish --dry-run
